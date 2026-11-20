@@ -4,7 +4,7 @@
  */
 
 const SHEET_NAME = 'Conferme';
-const HEADERS = ['Data', 'Nome', 'Presenza', 'Persone', 'Allergie / intolleranze', 'Messaggio'];
+const HEADERS = ['Data', 'Nome', 'Presenza', 'Bambini', 'Allergie / intolleranze', 'Messaggio'];
 const LIMITS = { nome: 80, allergie: 200, messaggio: 500 };
 
 function doPost(e) {
@@ -17,7 +17,7 @@ function doPost(e) {
   const presenza = p.presenza === 'si' ? 'Sì' : p.presenza === 'no' ? 'No' : '';
   if (nome.length < 2 || !presenza) return json_({ ok: false, error: 'Dati mancanti' });
 
-  const persone = presenza === 'Sì' ? Math.min(Math.max(parseInt(p.persone, 10) || 1, 1), 10) : 0;
+  const bambini = presenza === 'Sì' ? Math.min(Math.max(parseInt(p.bambini, 10) || 0, 0), 10) : 0;
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -26,7 +26,7 @@ function doPost(e) {
       new Date(),
       nome,
       presenza,
-      persone,
+      bambini,
       clean_(p.allergie, LIMITS.allergie),
       clean_(p.messaggio, LIMITS.messaggio),
     ]);

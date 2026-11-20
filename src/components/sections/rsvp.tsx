@@ -14,7 +14,7 @@ import { isDemoMode, sendRsvp, type RsvpData } from "@/lib/rsvp"
 import { cn } from "@/lib/utils"
 
 const STORAGE_KEY = "rsvp-elisotta"
-const MAX_GUESTS = 6
+const MAX_KIDS = 6
 
 type Saved = { nome: string; presenza: "si" | "no" }
 
@@ -33,10 +33,11 @@ export function Rsvp() {
   const [saved, setSaved] = useState<Saved | null>(loadSaved)
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle")
   const [nameError, setNameError] = useState(false)
+  const [allergieError, setAllergieError] = useState(false)
   const [data, setData] = useState<RsvpData>({
     nome: "",
     presenza: "si",
-    persone: 1,
+    bambini: 0,
     allergie: "",
     messaggio: "",
     website: "",
@@ -49,6 +50,11 @@ export function Rsvp() {
     if (data.nome.trim().length < 2) {
       setNameError(true)
       document.getElementById("rsvp-nome")?.focus()
+      return
+    }
+    if (data.presenza === "si" && !data.allergie.trim()) {
+      setAllergieError(true)
+      document.getElementById("rsvp-allergie")?.focus()
       return
     }
     setStatus("sending")
@@ -149,7 +155,7 @@ export function Rsvp() {
                 className="grid grid-cols-2 gap-3"
               >
                 {[
-                  { value: "si", label: "Ci sarò!", icon: PartyPopper },
+                  { value: "si", label: "Sì", icon: PartyPopper },
                   { value: "no", label: "Non posso", icon: X },
                 ].map(({ value, label, icon: Icon }) => (
                   <Label
@@ -180,34 +186,34 @@ export function Rsvp() {
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-base text-inchiostro" id="persone-label">
-                        Quante persone?
+                      <p className="text-base text-inchiostro" id="bambini-label">
+                        Porti bambini con te?
                       </p>
-                      <p className="text-xs text-muted-foreground">Te compreso/a</p>
+                      <p className="text-xs text-muted-foreground">Se sì, quanti</p>
                     </div>
-                    <div className="flex items-center gap-3" role="group" aria-labelledby="persone-label">
+                    <div className="flex items-center gap-3" role="group" aria-labelledby="bambini-label">
                       <Button
                         type="button"
                         variant="outline"
                         size="icon-lg"
                         className="rounded-full border-rosa-fiori bg-carta text-rosso"
-                        onClick={() => set("persone", Math.max(1, data.persone - 1))}
-                        disabled={data.persone <= 1}
-                        aria-label="Una persona in meno"
+                        onClick={() => set("bambini", Math.max(0, data.bambini - 1))}
+                        disabled={data.bambini <= 0}
+                        aria-label="Un bambino in meno"
                       >
                         <Minus />
                       </Button>
                       <span className="w-6 text-center text-2xl text-rosso tabular-nums" aria-live="polite">
-                        {data.persone}
+                        {data.bambini}
                       </span>
                       <Button
                         type="button"
                         variant="outline"
                         size="icon-lg"
                         className="rounded-full border-rosa-fiori bg-carta text-rosso"
-                        onClick={() => set("persone", Math.min(MAX_GUESTS, data.persone + 1))}
-                        disabled={data.persone >= MAX_GUESTS}
-                        aria-label="Una persona in più"
+                        onClick={() => set("bambini", Math.min(MAX_KIDS, data.bambini + 1))}
+                        disabled={data.bambini >= MAX_KIDS}
+                        aria-label="Un bambino in più"
                       >
                         <Plus />
                       </Button>
@@ -216,16 +222,29 @@ export function Rsvp() {
 
                   <div className="space-y-2">
                     <Label htmlFor="rsvp-allergie" className="block text-base leading-snug text-inchiostro">
-                      Allergie o intolleranze <span className="text-muted-foreground">(facoltativo)</span>
+                      Allergie o intolleranze
+                      <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
+                        (se non ne hai, scrivi «no» o «nessuna»)
+                      </span>
                     </Label>
                     <Input
                       id="rsvp-allergie"
                       placeholder="Es. senza glutine, vegetariano…"
                       value={data.allergie}
                       maxLength={200}
-                      onChange={(e) => set("allergie", e.target.value)}
+                      aria-invalid={allergieError || undefined}
+                      aria-describedby={allergieError ? "rsvp-allergie-err" : undefined}
+                      onChange={(e) => {
+                        set("allergie", e.target.value)
+                        if (allergieError) setAllergieError(false)
+                      }}
                       className={fieldClass}
                     />
+                    {allergieError && (
+                      <p id="rsvp-allergie-err" className="text-sm text-rosso">
+                        Scrivi le allergie oppure «no» / «nessuna»
+                      </p>
+                    )}
                   </div>
                 </motion.div>
               )}

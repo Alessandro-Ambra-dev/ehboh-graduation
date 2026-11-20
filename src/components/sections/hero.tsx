@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "motion/react"
 import { ChevronDown } from "lucide-react"
-import { Countdown } from "@/components/countdown"
 import { FloralCorner, FloralDivider, Sparkle } from "@/components/decor/flowers"
 import { Button } from "@/components/ui/button"
 import { config } from "@/config"
@@ -29,9 +28,9 @@ export function Hero() {
           invito ufficiale alla
         </motion.p>
 
-        <motion.h1 {...rise(0.3)} className="ink-title mt-3 text-[3.4rem] sm:text-7xl">
+        <motion.h1 {...rise(0.3)} className="ink-title mt-3 text-[min(2.6rem,calc((100vw-6rem)/7))] sm:text-6xl">
           {config.eventTitle.split(" ").slice(0, 2).join(" ")}
-          <span className="block text-[2.6rem] sm:text-6xl">{config.eventTitle.split(" ").slice(2).join(" ")}</span>
+          <span className="block">{config.eventTitle.split(" ").slice(2).join(" ")}</span>
         </motion.h1>
 
         <motion.p {...rise(0.5)} className="ink-accent mt-1 text-2xl">
@@ -49,25 +48,18 @@ export function Hero() {
 
         <FloralDivider className="mt-4" />
 
-        <motion.div {...rise(0.9)} className="mt-4 space-y-1">
-          <p className="text-xl tracking-wide text-inchiostro first-letter:uppercase">{config.dateLabel}</p>
-          <p className="text-sm tracking-[0.22em] text-verde uppercase">{config.venue}</p>
-          <p className="text-sm tracking-[0.22em] text-verde">{config.timeLabel}</p>
-        </motion.div>
-
-        <motion.div {...rise(1.1)} className="mt-7">
-          <Countdown />
-        </motion.div>
-
-        <motion.div {...rise(1.3)} className="mt-8 flex flex-col items-center gap-3">
-          <Button asChild size="lg" className="h-12 rounded-full px-7 text-base shadow-md shadow-rosso/20">
+        <motion.div {...rise(0.9)} className="mt-8 flex flex-col items-center gap-3">
+          <Button asChild size="lg" className="h-12 w-64 max-w-full rounded-full px-7 text-base shadow-md shadow-rosso/20">
             <a href="#conferma">Conferma la tua presenza</a>
+          </Button>
+          <Button asChild size="lg" className="h-12 w-64 max-w-full rounded-full px-7 text-base shadow-md shadow-rosso/20">
+            <a href="#foto">Album foto festa</a>
           </Button>
           <a
             href="#info"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline"
+            className="mt-1 inline-flex items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline"
           >
-            Scopri tutti i dettagli <ChevronDown className="size-4" />
+            Scopri gli altri dettagli <ChevronDown className="size-4" />
           </a>
         </motion.div>
       </div>

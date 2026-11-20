@@ -3,7 +3,7 @@ import { config } from "@/config"
 export type RsvpData = {
   nome: string
   presenza: "si" | "no"
-  persone: number
+  bambini: number
   allergie: string
   messaggio: string
   website: string
@@ -20,7 +20,7 @@ export async function sendRsvp(data: RsvpData) {
   const body = new URLSearchParams({
     nome: data.nome.trim(),
     presenza: data.presenza,
-    persone: String(data.presenza === "si" ? data.persone : 0),
+    bambini: String(data.presenza === "si" ? data.bambini : 0),
     allergie: data.presenza === "si" ? data.allergie.trim() : "",
     messaggio: data.messaggio.trim(),
     website: data.website,

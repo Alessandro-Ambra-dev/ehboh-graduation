@@ -13,9 +13,14 @@ export const config = {
   mapsUrl: "https://maps.app.goo.gl/ggEfUxuQPnhJvPi3A",
 
   dressCode: "glitter",
-  dressCodeNote:
-    "Capisco che non sia uno stile comodo e apprezzato da tutti, però basta anche un brillantino in faccia o da qualsiasi parte, qualcosa sui capelli, anche solo un piccolo accessorio, insomma siate creativi!",
-  dressCodeShine: "L'importante è che brilliate un pochino",
+  dressCodeIdeas: [
+    "Brillantino/i in faccia o da qualsiasi altra parte",
+    "Glitter sui capelli",
+    "Accessorio glitter",
+    "Trucco glitter",
+    "Vestito glitter",
+    "…e tutto quello che vi fa brillare!",
+  ],
   ps: "Vi consiglio scarpe comode perché si potrà ballare tutto il tempo!",
 
   // International format without "+" or spaces, e.g. "393331234567". Leave empty to hide the link.

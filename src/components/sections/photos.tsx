@@ -23,10 +23,8 @@ export function Photos() {
   return (
     <Sheet id="foto" kicker="i vostri scatti" title="Album della festa" corner="left" tilt="left">
       <p className="text-center text-[0.98rem] leading-relaxed text-inchiostro">
-        Voglio vedere la festa con i vostri occhi! Caricate qui le foto e i video, anche quelli venuti storti: sono i
-        più belli.
+        Non ci sarà un fotografo ufficiale. Se farete foto o video, vi chiedo di condividerli con me qui: 
       </p>
-
       <ol className="mt-6 space-y-3">
         {steps.map(({ icon: Icon, text }) => (
           <li key={text} className="parchment flex items-start gap-3 rounded-xl px-4 py-3">
