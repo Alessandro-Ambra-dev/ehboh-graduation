@@ -22,4 +22,7 @@ export default defineConfig({
   preview: {
     port: 5392,
   },
+  build: {
+    chunkSizeWarningLimit: 600,
+  },
 })
