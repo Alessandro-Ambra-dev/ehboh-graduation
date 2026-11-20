@@ -58,6 +58,7 @@ export function Rsvp() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(s))
       setSaved(s)
       setStatus("idle")
+      requestAnimationFrame(() => document.getElementById("conferma")?.scrollIntoView({ block: "start" }))
       if (isDemoMode) toast.info("Modalità demo: la risposta non è stata salvata")
     } catch {
       setStatus("error")
